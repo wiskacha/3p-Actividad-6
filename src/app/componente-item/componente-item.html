@@ -1,0 +1,35 @@
+<p>componente-item funciona!</p>
+
+<button type="button" class="btn btn-primary"> Base Class</button>
+
+<h3> Registro de Usuarios </h3>
+
+<form>
+    <div class="mb-3">
+        <label for="nombre" class="form-label"> Nombre: </label>
+        <input type="text" class="form-control" [(ngModel)]="usuario.nombre" name="nombre" />
+    </div>
+
+    <div class="mb-3">
+        <label for="correo" class="form-label"> Correo: </label>
+        <input type="email" class="form-control" [(ngModel)]="usuario.correo" name="correo" />
+    </div>
+
+    <div class="mb-3">
+        <label for="edad" class="form-label"> Edad: </label>
+        <input type="number" class="form-control" [(ngModel)]="usuario.edad" name="edad" />
+    </div>
+
+    <button class="btn btn-success" (click)="registrar()">Registrar</button>
+    <button class="btn btn-info" [disabled]="!usuario.nombre || !usuario.correo"> Registar</button>
+    <button class="btn btn-info" (click)="limpiar()">Limpiar</button>
+
+</form>
+
+<div class="text-bg-warning p-3">{{usuarioServicio.getMensaje()()}}</div>
+<h6>Nombre: </h6>
+<p>{{usuario.nombre}}</p>
+<h6>Correo: </h6>
+<p>{{usuario.correo}}</p>
+<h6>Edad: </h6>
+<p>{{usuario.edad}}</p>
